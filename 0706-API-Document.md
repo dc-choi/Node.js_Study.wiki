@@ -266,9 +266,9 @@ GET /api/terminal/:terminalId
 * 요청
 ```
 NONE
-```json
-* 응답
 ```
+* 응답
+```json
 SUCCESS
 {
   "code": 200,
