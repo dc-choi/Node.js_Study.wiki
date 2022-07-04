@@ -9,7 +9,7 @@ GET /api/worker
 NONE
 ```
 * 응답
-```
+```json
 SUCCESS
 {
   "code": 200,
@@ -43,7 +43,7 @@ GET /api/worker/:workerId
 NONE
 ```
 * 응답
-```
+```json
 SUCCESS
 {
   "code": 200,
@@ -56,7 +56,7 @@ SUCCESS
   ]
 }
 ```
-```
+```json
 FAIL (해당 값이 없을 경우)
 {
   "code": 404,
@@ -71,14 +71,14 @@ FAIL (해당 값이 없을 경우)
 POST /api/worker
 ```
 * 요청
-```
+```json
 JSON
 {
     "workerName": "gate1"
 }
 ```
 * 응답
-```
+```json
 SUCCESS
 {
   "code": 201,
@@ -93,7 +93,7 @@ SUCCESS
   }
 }
 ```
-```
+```json
 FAIL (workerName이 요청에 없을 경우)
 {
   "code": 400,
@@ -108,14 +108,14 @@ FAIL (workerName이 요청에 없을 경우)
 PUT /api/worker/:workerId
 ```
 * 요청
-```
+```json
 JSON
 {
     "workerName": "gate_pass"
 }
 ```
 * 응답
-```
+```json
 SUCCESS
 {
   "code": 200,
@@ -131,7 +131,7 @@ SUCCESS
   }
 }
 ```
-```
+```json
 FAIL (workerName이 요청에 없을 경우)
 {
   "code": 400,
@@ -141,7 +141,7 @@ FAIL (workerName이 요청에 없을 경우)
   }
 }
 ```
-```
+```json
 FAIL (해당 값이 없을 경우)
 {
   "code": 404,
@@ -160,7 +160,7 @@ DELETE /api/worker/:workerId
 NONE
 ```
 * 응답
-```
+```json
 SUCCESS
 {
   "code": 204,
@@ -175,7 +175,7 @@ SUCCESS
   }
 }
 ```
-```
+```json
 FAIL (해당 값이 없을 경우)
 {
   "code": 404,
@@ -190,7 +190,7 @@ FAIL (해당 값이 없을 경우)
 POST /api/worker/approval
 ```
 * 요청
-```
+```json
 JSON
 {
     "workerId": 1,
@@ -198,7 +198,7 @@ JSON
 }
 ```
 * 응답
-```
+```json
 SUCCESS
 {
   "code": 201,
@@ -213,7 +213,7 @@ SUCCESS
   }
 }
 ```
-```
+```json
 FAIL (workerId나 terminalId가 요청에 없을 경우)
 {
   "code": 400,
@@ -223,7 +223,7 @@ FAIL (workerId나 terminalId가 요청에 없을 경우)
   }
 }
 ```
-```
+```json
 FAIL (해당 값이 이미 있을 경우)
 {
   "code": 409,
@@ -245,7 +245,7 @@ GET /api/terminal
 NONE
 ```
 * 응답
-```
+```json
 SUCCESS
 {
   "code": 200,
@@ -266,7 +266,7 @@ GET /api/terminal/:terminalId
 * 요청
 ```
 NONE
-```
+```json
 * 응답
 ```
 SUCCESS
@@ -282,7 +282,7 @@ SUCCESS
   ]
 }
 ```
-```
+```json
 FAIL (해당 값이 없을 경우)
 {
   "code": 404,
@@ -297,7 +297,7 @@ FAIL (해당 값이 없을 경우)
 POST /api/termianl
 ```
 * 요청
-```
+```json
 JSON
 {
     "terminalName": "gate1",
@@ -305,7 +305,7 @@ JSON
 }
 ```
 * 응답
-```
+```json
 SUCCESS
 {
   "code": 201,
@@ -320,7 +320,7 @@ SUCCESS
   }
 }
 ```
-```
+```json
 FAIL (terminalName, supervisorId가 요청에 없을 경우)
 {
   "code": 400,
@@ -335,7 +335,7 @@ FAIL (terminalName, supervisorId가 요청에 없을 경우)
 PUT /api/termianl/:termianlId
 ```
 * 요청
-```
+```json
 JSON
 {
     "terminalName": "gate_pass",
@@ -343,7 +343,7 @@ JSON
 }
 ```
 * 응답
-```
+```json
 SUCCESS
 {
   "code": 200,
@@ -359,7 +359,7 @@ SUCCESS
   }
 }
 ```
-```
+```json
 FAIL (terminalName, supervisorId가 요청에 없을 경우)
 {
   "code": 400,
@@ -369,7 +369,7 @@ FAIL (terminalName, supervisorId가 요청에 없을 경우)
   }
 }
 ```
-```
+```json
 FAIL (해당 값이 없을 경우)
 {
   "code": 404,
@@ -388,7 +388,7 @@ DELETE /api/termianl/:termianlId
 NONE
 ```
 * 응답
-```
+```json
 SUCCESS
 {
   "code": 204,
@@ -403,7 +403,7 @@ SUCCESS
   }
 }
 ```
-```
+```json
 FAIL (해당 값이 없을 경우)
 {
   "code": 404,
@@ -418,7 +418,7 @@ FAIL (해당 값이 없을 경우)
 POST /api/termianl/entry
 ```
 * 요청
-```
+```json
 JSON
 {
     "workerd": 1,
@@ -426,7 +426,7 @@ JSON
 }
 ```
 * 응답
-```
+```json
 SUCCESS (입장 성공시)
 {
   "code": 201,
@@ -444,7 +444,7 @@ SUCCESS (입장 성공시)
   }
 }
 ```
-```
+```json
 SUCCESS (입장 실패시)
 {
   "code": 201,
@@ -462,7 +462,7 @@ SUCCESS (입장 실패시)
   }
 }
 ```
-```
+```json
 FAIL (terminalName, supervisorId가 없을 경우)
 {
   "code": 400,
